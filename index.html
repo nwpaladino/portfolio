@@ -495,9 +495,20 @@
 
   .venn-diagram {
     position: relative;
-    width: 380px;
-    height: 340px;
+    width: 450px;
+    max-width: 100%;
     flex-shrink: 0;
+  }
+
+  .venn-diagram svg,
+  .process-container svg { display: block; width: 100%; height: auto; }
+
+  .org-label, .jr-label {
+    font-family: 'Inter', sans-serif;
+    paint-order: stroke;
+    stroke: var(--gray-100);
+    stroke-width: 6px;
+    stroke-linejoin: round;
   }
 
   .venn-circle {
@@ -839,6 +850,25 @@
     line-height: 1.4;
   }
 
+
+  /* Vertical selector */
+  .vertical-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .vf-btn {
+    font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1.5px;
+    padding: 9px 14px; background: transparent; color: var(--gray-500);
+    border: 1px solid var(--gray-300); cursor: pointer; transition: all 0.2s;
+  }
+  .vf-btn:hover { border-color: var(--black); color: var(--black); }
+  .vf-btn.active { background: var(--black); border-color: var(--black); color: var(--white); }
+  .vf-btn .vf-n { opacity: 0.5; margin-left: 6px; font-weight: 500; }
+  .vf-count { font-size: 12px; color: var(--gray-400); margin-bottom: 24px; letter-spacing: 0.5px; }
+  a.podcast-guest-card { display: block; text-decoration: none; color: inherit; cursor: pointer; animation: pgcIn 0.35s ease; }
+  a.podcast-guest-card.hidden { display: none; }
+  .pgc-listen { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gray-300); margin-top: 10px; transition: color 0.2s; }
+  a.podcast-guest-card:hover .pgc-listen { color: var(--black); }
+  @keyframes pgcIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
   /* ===== SLIDE 6: IMPACT AT SCALE ===== */
   .scale-stats-row {
     display: grid;
@@ -1106,6 +1136,8 @@
     .brands-marquee { gap: 30px; }
     .brand-item.marquee { font-size: 22px; }
     .podcast-guests-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .vertical-filter { flex-wrap: nowrap; overflow-x: auto; margin-left: -30px; margin-right: -30px; padding: 0 30px 4px; }
+    .vf-btn { white-space: nowrap; flex-shrink: 0; }
     .revenue-factors { grid-template-columns: repeat(2, 1fr); }
     .brag-stats-row { flex-direction: column; }
     .process-details { grid-template-columns: repeat(2, 1fr); }
@@ -1128,9 +1160,9 @@
       <div class="hero-text-block">
         <p class="hero-greeting fade-in">Hello, I'm Nick Paladino</p>
         <p class="hero-bio fade-in fade-in-delay-1">
-          Digital & Product Leader with a builder's background — product management and site reliability at The Home Depot, an entrepreneurial venture built from scratch, and years spent inside the digital operations of dozens of retail and consumer teams. I help growing consumer brands stand up the digital function they don't have yet: product, technology, and customer experience under one roof, with a founder's sense of ownership.
+          Digital & Product Leader with a builder's background — product management and site reliability at The Home Depot, an entrepreneurial venture built from scratch, and now Field CTO at Blue Triangle, where I'm the technical counterpart to digital leaders at dozens of retail and consumer brands. I help growing consumer brands stand up the digital function they don't have yet: product, technology, and customer experience under one roof, with a founder's sense of ownership.
         </p>
-        <p class="hero-role fade-in fade-in-delay-2">Field CTO</p>
+        <p class="hero-role fade-in fade-in-delay-2">Field CTO <span style="font-weight:300;opacity:0.6;">· Blue Triangle</span></p>
       </div>
     </div>
     <div class="hero-photo">
@@ -1327,23 +1359,73 @@
 
     <div class="venn-container fade-in fade-in-delay-1">
       <div class="venn-diagram">
-        <div class="venn-circle" style="width: 220px; height: 220px; top: 10px; left: 10px;">
-          <span class="venn-label" style="position: relative; top: -30px; left: -20px;">PRODUCT</span>
-        </div>
-        <div class="venn-circle" style="width: 180px; height: 180px; top: 0; left: 160px;">
-          <span class="venn-label" style="position: relative; top: -25px; left: 15px;">TECHNOLOGY</span>
-        </div>
-        <div class="venn-circle" style="width: 200px; height: 200px; top: 120px; left: 80px;">
-          <span class="venn-label" style="position: relative; top: 35px;">EXPERIENCE</span>
-        </div>
-        <div class="venn-center" style="top: 108px; left: 148px;">
-          NP
-        </div>
+        <svg viewBox="0 0 450 360" role="img" aria-label="Cross-functional teams with tangled handoffs converge on one owner, producing a single revenue outcome">
+          <defs>
+            <marker id="orgArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+            </marker>
+          </defs>
+
+          <!-- Tangled many-to-many handoffs -->
+          <g fill="none" stroke="#a8a49e" stroke-width="1.2">
+            <path d="M58 52 Q150 120 232 92"/>
+            <path d="M58 52 Q90 170 172 186" stroke-dasharray="3 4"/>
+            <path d="M168 36 Q60 110 42 216"/>
+            <path d="M168 36 Q120 80 96 130" stroke-dasharray="3 4"/>
+            <path d="M96 130 Q190 230 204 292"/>
+            <path d="M232 92 Q150 200 86 300" stroke-dasharray="3 4"/>
+            <path d="M42 216 Q110 160 172 186"/>
+            <path d="M86 300 Q120 230 172 186" stroke-dasharray="3 4"/>
+            <path d="M204 292 Q10 230 58 52"/>
+            <path d="M232 92 Q240 30 168 36"/>
+            <path d="M42 216 Q130 280 204 292" stroke-dasharray="3 4"/>
+            <path d="M96 130 Q160 90 232 92" stroke-dasharray="2 3"/>
+          </g>
+
+          <!-- Convergence onto one owner -->
+          <g fill="none" stroke="#4a4844" stroke-width="1.4">
+            <path d="M232 92 Q285 120 300 160"/>
+            <path d="M172 186 Q240 182 272 186"/>
+            <path d="M204 292 Q260 260 288 212"/>
+            <path d="M96 130 Q200 140 276 172"/>
+          </g>
+
+          <!-- Department nodes -->
+          <g fill="#f5f4f2" stroke="#111" stroke-width="1.5">
+            <circle cx="58" cy="52" r="4"/>
+            <circle cx="168" cy="36" r="4"/>
+            <circle cx="232" cy="92" r="4"/>
+            <circle cx="96" cy="130" r="4"/>
+            <circle cx="42" cy="216" r="4"/>
+            <circle cx="172" cy="186" r="4"/>
+            <circle cx="86" cy="300" r="4"/>
+            <circle cx="204" cy="292" r="4"/>
+          </g>
+          <g class="org-label" font-size="10.5" font-weight="700" letter-spacing="1.5" fill="#4a4844" text-anchor="middle">
+            <text x="58" y="38">MARKETING</text>
+            <text x="168" y="22">MERCH</text>
+            <text x="232" y="78">ENGINEERING</text>
+            <text x="96" y="116">PRODUCT</text>
+            <text x="42" y="238">CX</text>
+            <text x="172" y="208">ANALYTICS</text>
+            <text x="86" y="322">OPERATIONS</text>
+            <text x="204" y="314">FINANCE</text>
+          </g>
+
+          <!-- Single owner -->
+          <circle cx="302" cy="186" r="30" fill="#111"/>
+          <text x="302" y="190" text-anchor="middle" font-family="Inter" font-size="12" font-weight="800" letter-spacing="2" fill="#fff">NP</text>
+
+          <!-- Pointed outcome -->
+          <line x1="334" y1="186" x2="432" y2="186" stroke="#111" stroke-width="3" marker-end="url(#orgArrow)"/>
+          <text x="342" y="172" font-family="Inter" font-size="9" font-weight="700" letter-spacing="1.5" fill="#a8a49e">ONE OUTCOME</text>
+          <text x="342" y="210" font-family="Inter" font-size="14" font-weight="900" letter-spacing="1" fill="#111">REVENUE</text>
+        </svg>
       </div>
 
       <div class="role-description">
-        <p>At Blue Triangle, I sit inside the digital operations of dozens of retail and consumer teams — diagnosing what's actually driving (or costing) revenue across product, engineering, and customer experience. It's given me a working, cross-functional view of what a digital function needs to run well, at any size.</p>
-        <p>Built a proprietary revenue attribution methodology (below) used to tie technical and experience issues directly to dollars.</p>
+        <p>As Field CTO at Blue Triangle, I'm the technical counterpart to the digital, product, and engineering leaders at dozens of retail and consumer brands — getting them aligned on what's actually driving (or costing) revenue. It's given me a working, cross-functional view of what a digital function needs to run well, at any size.</p>
+        <p>I architected Blue Triangle's Revenue Assurance platform and built the proprietary revenue attribution methodology (below) that ties technical and experience issues directly to dollars.</p>
 
         <ul class="capability-list">
           <li>Digital Strategy & Roadmapping</li>
@@ -1395,6 +1477,8 @@
         </div>
       </div>
     </div>
+  </div>
+  <div class="page-num">4 <span>Nick Paladino — Portfolio</span></div>
 </section>
 
 <!-- SLIDE 4: KEY INITIATIVES -->
@@ -1408,7 +1492,7 @@
 
     <div class="initiatives-layout fade-in fade-in-delay-1">
       <div class="initiatives-desc">
-        <p>Across my career, I've moved between building things directly — a product function, an engineering team, a small business of my own — and diagnosing what makes digital experiences work for teams of every size, from startups to national retailers. That range is the point: I can operate hands-on and think at the level of the whole business.</p>
+        <p>Across my career, I've moved between building things directly — a product function, an engineering team, a small business of my own — and, as a Field CTO, advising the executives who own digital at brands of every size, from startups to national retailers. That range is the point: I can operate hands-on and think at the level of the whole business.</p>
       </div>
       <div class="initiatives-list">
         <div class="initiative-item">BUILT & RAN A SMALL BUSINESS (CGAA SOLUTIONS)</div>
@@ -1416,11 +1500,11 @@
         <div class="initiative-item">PROPRIETARY REVENUE ATTRIBUTION MODEL</div>
         <div class="initiative-item">CROSS-FUNCTIONAL TEAM LEADERSHIP</div>
         <div class="initiative-item">CUSTOMER JOURNEY & CONVERSION ANALYTICS</div>
-        <div class="initiative-item">DIGITAL THOUGHT LEADERSHIP (60+ EPISODES)</div>
+        <div class="initiative-item">DIGITAL THOUGHT LEADERSHIP (75+ EPISODES)</div>
         <div class="initiative-item">VENDOR & TECH STACK EVALUATION</div>
-        <div class="initiative-item">GARTNER MAGIC QUADRANT RECOGNITION (BLUE TRIANGLE)</div>
+        <div class="initiative-item">ARCHITECTED THE REVENUE ASSURANCE PLATFORM</div>
         <div class="initiative-item">FRICTION & REVENUE IMPACT ASSESSMENTS</div>
-        <div class="initiative-item">DIGITAL EXPERIENCE MONITORING</div>
+        <div class="initiative-item">SELF-HEALING, SELF-OPTIMIZING SITE MODEL</div>
       </div>
     </div>
   </div>
@@ -1444,19 +1528,76 @@
 
     <!-- Overlapping circles -->
     <div class="process-container fade-in fade-in-delay-1">
-      <svg viewBox="0 0 900 260" width="100%" style="max-width: 900px;">
-        <!-- Circle outlines, overlapping -->
-        <circle cx="140" cy="120" r="95" fill="none" stroke="#111" stroke-width="2"/>
-        <circle cx="300" cy="130" r="110" fill="none" stroke="#111" stroke-width="2"/>
-        <circle cx="470" cy="110" r="100" fill="none" stroke="#111" stroke-width="2"/>
-        <circle cx="620" cy="125" r="85" fill="none" stroke="#111" stroke-width="2"/>
-        <circle cx="760" cy="120" r="75" fill="none" stroke="#111" stroke-width="2"/>
-        <!-- Labels -->
-        <text x="140" y="125" text-anchor="middle" font-family="Inter" font-weight="700" font-size="19" fill="#111">Discover</text>
-        <text x="300" y="135" text-anchor="middle" font-family="Inter" font-weight="700" font-size="19" fill="#111">Define</text>
-        <text x="470" y="115" text-anchor="middle" font-family="Inter" font-weight="700" font-size="19" fill="#111">Design</text>
-        <text x="620" y="130" text-anchor="middle" font-family="Inter" font-weight="700" font-size="19" fill="#111">Iterate</text>
-        <text x="760" y="125" text-anchor="middle" font-family="Inter" font-weight="700" font-size="19" fill="#111">Improve</text>
+      <svg viewBox="0 0 900 290" style="max-width: 900px;" role="img" aria-label="A messy customer journey through Discover, Define, Design, Iterate and Improve, with detours and drop-offs, straightening into a single conversion outcome">
+        <defs>
+          <marker id="jrArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+          </marker>
+        </defs>
+
+        <!-- Dead-end branches (friction) -->
+        <g fill="none" stroke="#a8a49e" stroke-width="1.3" stroke-dasharray="4 4">
+          <path d="M135 195 Q115 225 92 246"/>
+          <path d="M300 175 Q255 205 242 250"/>
+          <path d="M380 200 Q395 232 408 258"/>
+          <path d="M600 190 Q590 225 572 254"/>
+        </g>
+        <g stroke="#7a7672" stroke-width="1.6" stroke-linecap="round">
+          <path d="M86 240 L98 252 M98 240 L86 252"/>
+          <path d="M236 244 L248 256 M248 244 L236 256"/>
+          <path d="M402 252 L414 264 M414 252 L402 264"/>
+          <path d="M566 248 L578 260 M578 248 L566 260"/>
+        </g>
+        <g class="jr-label" font-size="11" font-style="italic" fill="#7a7672" text-anchor="middle">
+          <text x="92" y="274">bounce</text>
+          <text x="242" y="278">slow load</text>
+          <text x="408" y="282">abandoned cart</text>
+          <text x="572" y="276">error</text>
+        </g>
+
+        <!-- The wandering journey -->
+        <path fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          d="M20 160
+             C60 160, 70 100, 110 110
+             C150 120, 170 190, 135 195
+             C100 200, 105 140, 150 130
+             C200 118, 230 60, 290 80
+             C340 95, 320 160, 300 175
+             C280 190, 330 225, 380 200
+             C420 180, 430 120, 470 125
+             C520 130, 540 200, 600 190
+             C640 183, 640 140, 610 145
+             C580 150, 600 205, 640 200
+             C690 195, 700 140, 750 135"/>
+
+        <!-- The pointed outcome -->
+        <path fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round"
+          d="M750 135 C780 132, 800 140, 830 140 L858 140" marker-end="url(#jrArrow)"/>
+        <circle cx="878" cy="140" r="10" fill="#111"/>
+
+        <!-- Start -->
+        <circle cx="20" cy="160" r="5" fill="#f5f4f2" stroke="#111" stroke-width="2"/>
+        <text x="20" y="184" text-anchor="middle" font-family="Inter" font-size="10" font-weight="700" letter-spacing="1.5" fill="#a8a49e">START</text>
+
+        <!-- Stage markers -->
+        <g fill="#f5f4f2" stroke="#111" stroke-width="2">
+          <circle cx="110" cy="110" r="6"/>
+          <circle cx="290" cy="80" r="6"/>
+          <circle cx="470" cy="125" r="6"/>
+          <circle cx="640" cy="200" r="6"/>
+          <circle cx="750" cy="135" r="6"/>
+        </g>
+        <g class="jr-label" font-size="17" font-weight="700" fill="#111" text-anchor="middle">
+          <text x="110" y="90">Discover</text>
+          <text x="290" y="60">Define</text>
+          <text x="470" y="105">Design</text>
+          <text x="640" y="228">Iterate</text>
+          <text x="750" y="115">Improve</text>
+        </g>
+
+        <!-- Outcome label -->
+        <text x="886" y="108" text-anchor="end" font-family="Inter" font-size="10" font-weight="700" letter-spacing="2" fill="#a8a49e">OUTCOME</text>
+        <text x="886" y="176" text-anchor="end" font-family="Inter" font-size="15" font-weight="900" letter-spacing="1" fill="#111">CONVERSION</text>
       </svg>
     </div>
 
@@ -1514,14 +1655,14 @@
         <div style="font-size: 12px; color: var(--gray-500); line-height: 1.6;">Built a methodology that ties technical and experience issues directly to revenue — a diagnostic I've used across dozens of retail and consumer teams.</div>
       </div>
       <div style="border: 1px solid var(--gray-200); padding: 28px 24px; transition: all 0.25s;" onmouseover="this.style.borderColor='var(--black)';this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='var(--gray-200)';this.style.transform='none'">
-        <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; color: var(--gray-400); margin-bottom: 14px;">A Front-Row Seat</div>
+        <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; color: var(--gray-400); margin-bottom: 14px;">A Field CTO's Seat</div>
         <div style="font-size: 20px; font-weight: 900; letter-spacing: -0.5px; margin-bottom: 6px;">Enterprise Digital Operations</div>
-        <div style="font-size: 12px; color: var(--gray-500); line-height: 1.6;">Years spent inside the digital operations of major retail and consumer brands — not running their P&L, but seeing firsthand what separates a team that converts from one that doesn't.</div>
+        <div style="font-size: 12px; color: var(--gray-500); line-height: 1.6;">As Field CTO, I'm in the room with the people who run digital at major retail and consumer brands — not owning their P&L, but seeing firsthand what separates a team that converts from one that doesn't.</div>
       </div>
       <div style="border: 1px solid var(--gray-200); padding: 28px 24px; transition: all 0.25s;" onmouseover="this.style.borderColor='var(--black)';this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='var(--gray-200)';this.style.transform='none'">
         <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; color: var(--gray-400); margin-bottom: 14px;">A Real Network</div>
-        <div style="font-size: 20px; font-weight: 900; letter-spacing: -0.5px; margin-bottom: 6px;">60+ Conversations, 50+ Leaders</div>
-        <div style="font-size: 12px; color: var(--gray-500); line-height: 1.6;">Two years of direct conversations with digital leaders across retail, consumer, and tech — a working network, not a resume line.</div>
+        <div style="font-size: 20px; font-weight: 900; letter-spacing: -0.5px; margin-bottom: 6px;">75+ Conversations, 50+ Leaders</div>
+        <div style="font-size: 12px; color: var(--gray-500); line-height: 1.6;">Three years of direct conversations with digital leaders across retail, consumer, and tech — a working network, not a resume line.</div>
       </div>
     </div>
   </div>
@@ -1541,7 +1682,8 @@
       <div class="podcast-info">
         <h3>The podcast where we lay waste to digital friction.</h3>
         <p>For leaders who want more out of their existing online presence. Conversations with innovative leaders and industry experts who refuse to settle for mediocrity in the digital realm.</p>
-        <p>Co-hosted with Chuck Moxley. Sponsored by Blue Triangle.</p>
+        <p>Hosted by Nick Paladino, Field CTO at Blue Triangle. Every episode is a working session on where digital friction costs real revenue — and who owns fixing it.</p>
+        <p>Sponsored by Blue Triangle.</p>
         <div class="podcast-links">
           <a href="https://open.spotify.com/show/2ZTO8YeX3d9IDxTrGe6rb7" target="_blank" class="podcast-link">Spotify</a>
           <a href="https://www.youtube.com/@TheFrictionlessExperience" target="_blank" class="podcast-link">YouTube</a>
@@ -1551,7 +1693,7 @@
       <div>
         <div class="podcast-stats">
           <div class="stat-box">
-            <div class="num">60+</div>
+            <div class="num">75+</div>
             <div class="lbl">Episodes</div>
           </div>
           <div class="stat-box">
@@ -1559,7 +1701,7 @@
             <div class="lbl">Guest Leaders</div>
           </div>
           <div class="stat-box">
-            <div class="num">2+</div>
+            <div class="num">3+</div>
             <div class="lbl">Years Running</div>
           </div>
         </div>
@@ -1580,257 +1722,320 @@
 
     <p style="font-size: 14px; color: var(--gray-500); margin-bottom: 40px; max-width: 620px; line-height: 1.7;" class="fade-in fade-in-delay-1">Leaders from these brands have joined us on the podcast to share how they turn digital challenges into business and user experience victories.</p>
 
+    <div class="vertical-filter fade-in fade-in-delay-2" role="tablist" aria-label="Filter episodes by industry">
+      <button class="vf-btn active" data-filter="all">All</button>
+      <button class="vf-btn" data-filter="retail">Retail &amp; E-Commerce</button>
+      <button class="vf-btn" data-filter="finance">Financial Services</button>
+      <button class="vf-btn" data-filter="tech">Tech &amp; Communications</button>
+      <button class="vf-btn" data-filter="logistics">Logistics &amp; Supply Chain</button>
+      <button class="vf-btn" data-filter="food">Food &amp; QSR</button>
+      <button class="vf-btn" data-filter="hospitality">Travel &amp; Events</button>
+      <button class="vf-btn" data-filter="healthcare">Healthcare</button>
+      <button class="vf-btn" data-filter="advisors">Advisors &amp; Startups</button>
+    </div>
+    <p class="vf-count" id="vfCount"></p>
+
     <div class="podcast-guests-grid fade-in fade-in-delay-2">
-      <div class="podcast-guest-card">
+      <a class="podcast-guest-card" data-industry="retail" href="https://www.thefrictionlessexperience.com/how-to-revolutionize-customer-experiences-with-vijay-jayaraman-from-walmart/" target="_blank" rel="noopener">
         <div class="pgc-brand">Walmart</div>
         <div class="pgc-person">Vijay Jayaraman</div>
         <div class="pgc-title">Sr. Director, Product Management</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="retail" href="https://www.thefrictionlessexperience.com/perfecting-digital-ux-design-for-maximum-impact-with-catherine-gignac-from-american-eagle-outfitters/" target="_blank" rel="noopener">
         <div class="pgc-brand">American Eagle</div>
         <div class="pgc-person">Catherine Gignac</div>
         <div class="pgc-title">Director, Digital Experience Design</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="retail logistics" href="https://www.thefrictionlessexperience.com/macro-friction-the-competition-you-dont-control-with-naveen-gunti-ex-american-eagle-outfitters/" target="_blank" rel="noopener">
         <div class="pgc-brand">American Eagle</div>
         <div class="pgc-person">Naveen Gunti</div>
         <div class="pgc-title">VP, Head of Logistics, Digital & Technology</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="retail" href="https://www.thefrictionlessexperience.com/what-happens-when-metrics-drive-bad-behavior-with-gopros-kacey-sharrett/" target="_blank" rel="noopener">
         <div class="pgc-brand">GoPro</div>
         <div class="pgc-person">Kacey Sharrett</div>
         <div class="pgc-title">VP, Direct to Consumer</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="tech" href="https://www.thefrictionlessexperience.com/clicks-to-conversions-optimizing-the-mobile-user-experience/" target="_blank" rel="noopener">
         <div class="pgc-brand">FanDuel</div>
         <div class="pgc-person">Scott Smith</div>
         <div class="pgc-title">Former Product Director, Organic Growth</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="retail" href="https://www.thefrictionlessexperience.com/connecting-teams-technology-and-customers-a-frictionless-approach-with-petcos-angel-singh/" target="_blank" rel="noopener">
         <div class="pgc-brand">Petco</div>
         <div class="pgc-person">Angel Singh</div>
         <div class="pgc-title">VP, Customer Experience</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="food retail" href="https://www.thefrictionlessexperience.com/when-frictionless-breaks-the-experience-with-adam-candela-ex-dunkin-staples/" target="_blank" rel="noopener">
         <div class="pgc-brand">Dunkin' / Staples</div>
         <div class="pgc-person">Adam Candela</div>
         <div class="pgc-title">Former Director of Digital Retail & Marketing</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="finance" href="https://www.thefrictionlessexperience.com/creating-a-design-system-to-reduce-user-experience-friction-with-shawn-sheely/" target="_blank" rel="noopener">
         <div class="pgc-brand">U.S. Bank</div>
         <div class="pgc-person">Shawn Sheely</div>
         <div class="pgc-title">Former VP, Head of Experience in Technology</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="tech" href="https://www.thefrictionlessexperience.com/how-to-double-your-sales-by-putting-the-customer-first-with-amit-sign-from-verizon/" target="_blank" rel="noopener">
         <div class="pgc-brand">Verizon</div>
         <div class="pgc-person">Amit Singh</div>
         <div class="pgc-title">Digital & Multichannel Leader</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="tech logistics" href="https://www.thefrictionlessexperience.com/is-digital-friction-killing-your-customer-experience-ft-emma-sopadjieva/" target="_blank" rel="noopener">
         <div class="pgc-brand">Samsara</div>
         <div class="pgc-person">Emma Sopadjieva</div>
         <div class="pgc-title">Customer Experience Leader</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="finance" href="https://www.thefrictionlessexperience.com/strategic-friction-when-less-isnt-always-more-in-finance-with-nationwides-bobbi-jo-allan/" target="_blank" rel="noopener">
         <div class="pgc-brand">Nationwide</div>
         <div class="pgc-person">Bobbi Jo Allan</div>
         <div class="pgc-title">Innovation Leader</div>
-      </div>
-      <div class="podcast-guest-card">
-        <div class="pgc-brand">Specialized Bicycles</div>
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="retail" href="https://www.thefrictionlessexperience.com/the-worst-time-to-launch-e-commerce-with-nora-arzoumanians-ex-specialized-bicycle-components/" target="_blank" rel="noopener">
+        <div class="pgc-brand">ex-Specialized Bicycles</div>
         <div class="pgc-person">Nora Arzoumanian</div>
         <div class="pgc-title">E-commerce Leader</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="retail" href="https://www.thefrictionlessexperience.com/the-biggest-mistake-retailers-make-with-omnichannel-strategies-with-joe-megibow-former-ceo-at-casper/" target="_blank" rel="noopener">
         <div class="pgc-brand">Casper</div>
         <div class="pgc-person">Joe Megibow</div>
         <div class="pgc-title">Former CEO</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="retail" href="https://www.thefrictionlessexperience.com/from-bitcoin-fear-to-nft-confusion-why-the-pattern-repeats-with-loreals-jean-louis-he/" target="_blank" rel="noopener">
         <div class="pgc-brand">L'Oréal / YSL Beauty</div>
         <div class="pgc-person">Jean-Louis Hé</div>
         <div class="pgc-title">Director, Digital & E-commerce</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="retail" href="https://www.thefrictionlessexperience.com/episode-1/" target="_blank" rel="noopener">
         <div class="pgc-brand">Lowe's</div>
         <div class="pgc-person">Mike Shady</div>
         <div class="pgc-title">Former VP</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="tech" href="https://www.thefrictionlessexperience.com/inside-microsofts-mission-to-be-the-worlds-cx-leader-with-zehra-syeda-sarwat/" target="_blank" rel="noopener">
         <div class="pgc-brand">Microsoft</div>
         <div class="pgc-person">Zehra Syeda-Sarwat</div>
         <div class="pgc-title">CX Leader</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="finance" href="https://www.thefrictionlessexperience.com/building-banking-that-feels-like-your-favorite-app-with-allys-sathish-muthukrishnan/" target="_blank" rel="noopener">
         <div class="pgc-brand">Ally Financial</div>
         <div class="pgc-person">Sathish Muthukrishnan</div>
         <div class="pgc-title">Banking Technology Leader</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="tech" href="https://www.thefrictionlessexperience.com/improve-core-web-vitals-with-insider-tips-from-googles-barry-pollard/" target="_blank" rel="noopener">
         <div class="pgc-brand">Google</div>
         <div class="pgc-person">Barry Pollard</div>
         <div class="pgc-title">Core Web Vitals Expert</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="healthcare" href="https://www.thefrictionlessexperience.com/the-paper-prescription-problem-how-far-behind-is-healthcare-with-dr-tina-manoharan-ex-phillips/" target="_blank" rel="noopener">
         <div class="pgc-brand">Philips</div>
         <div class="pgc-person">Dr. Tina Manoharan</div>
         <div class="pgc-title">AI in Digital Healthcare</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="tech" href="https://www.thefrictionlessexperience.com/the-future-of-customer-service-ai-automation-and-empathy-with-noopur-bakshi-of-hewlett-packard/" target="_blank" rel="noopener">
         <div class="pgc-brand">Hewlett Packard</div>
         <div class="pgc-person">Noopur Bakshi</div>
         <div class="pgc-title">Customer Service & AI Leader</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="tech" href="https://www.thefrictionlessexperience.com/design-data-the-unexpected-power-couple-with-geoff-colon-from-dell/" target="_blank" rel="noopener">
         <div class="pgc-brand">Dell</div>
         <div class="pgc-person">Geoff Colon</div>
         <div class="pgc-title">Design & Data Leader</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="retail" href="https://www.thefrictionlessexperience.com/embracing-data-storytelling-and-personalization-to-increase-revenue-with-jared-miller-from-kendra-scott/" target="_blank" rel="noopener">
         <div class="pgc-brand">Kendra Scott</div>
         <div class="pgc-person">Jared Miller</div>
         <div class="pgc-title">Data Storytelling & Personalization</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="retail" href="https://www.thefrictionlessexperience.com/what-makes-fossil-groups-omnichannel-experience-tick-with-chayse-joubert/" target="_blank" rel="noopener">
         <div class="pgc-brand">Fossil Group</div>
         <div class="pgc-person">Chayse Joubert</div>
         <div class="pgc-title">Omnichannel Experience</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="tech hospitality" href="https://www.thefrictionlessexperience.com/whack-a-mole-ux-the-truth-about-frictionless-design-with-eventbrites-tutu-adenle/" target="_blank" rel="noopener">
         <div class="pgc-brand">Eventbrite</div>
         <div class="pgc-person">Tutu Adenle</div>
         <div class="pgc-title">UX Design Leader</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="retail" href="https://www.thefrictionlessexperience.com/what-carhartt-knows-about-its-customers-that-you-dont-with-bruce-shields/" target="_blank" rel="noopener">
         <div class="pgc-brand">Carhartt</div>
         <div class="pgc-person">Bruce Shields</div>
         <div class="pgc-title">Customer Insights</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="finance" href="https://www.thefrictionlessexperience.com/content-trust-ai-governance-with-pitchbooks-rafael-carranza/" target="_blank" rel="noopener">
         <div class="pgc-brand">PitchBook</div>
         <div class="pgc-person">Rafael Carranza</div>
         <div class="pgc-title">Ex-Microsoft, Ex-Amazon</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="finance" href="https://www.thefrictionlessexperience.com/uncovering-the-unknown-unknowns-to-dispel-customer-friction-with-joe-walker-at-equifax/" target="_blank" rel="noopener">
         <div class="pgc-brand">Equifax</div>
         <div class="pgc-person">Joe Walker</div>
         <div class="pgc-title">Customer Friction Expert</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="retail" href="https://www.thefrictionlessexperience.com/personalization-ux-and-frictionless-gifting-with-1-800-flowers-hal-siegel/" target="_blank" rel="noopener">
         <div class="pgc-brand">1-800-Flowers</div>
         <div class="pgc-person">Hal Siegel</div>
         <div class="pgc-title">Personalization & UX</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="hospitality" href="https://www.thefrictionlessexperience.com/why-speed-alone-doesnt-make-experiences-frictionless-with-kenny-goldshvartz-from-wyndham-hotels-resorts/" target="_blank" rel="noopener">
         <div class="pgc-brand">Wyndham Hotels</div>
         <div class="pgc-person">Kenny Goldshvartz</div>
         <div class="pgc-title">Digital Experience</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="retail logistics" href="https://www.thefrictionlessexperience.com/journey-to-seamless-mobile-checkout-and-shipping-success-with-rainbow-shops-david-cost/" target="_blank" rel="noopener">
         <div class="pgc-brand">Rainbow Shops</div>
         <div class="pgc-person">David Cost</div>
         <div class="pgc-title">Mobile Checkout & Shipping</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="tech" href="https://www.thefrictionlessexperience.com/putting-people-first-prioritizing-the-employee-experience-for-business-success/" target="_blank" rel="noopener">
         <div class="pgc-brand">Kyndryl</div>
         <div class="pgc-person">Dennis Perpetua</div>
         <div class="pgc-title">Employee Experience</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="advisors" href="https://www.thefrictionlessexperience.com/elevating-customer-experience-and-business-value-through-design-with-paul-stonick-of-scadpro/" target="_blank" rel="noopener">
         <div class="pgc-brand">SCADpro</div>
         <div class="pgc-person">Paul Stonick</div>
         <div class="pgc-title">Design & Business Value</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="retail" href="https://www.thefrictionlessexperience.com/beyond-bfcm-slickdeals-approach-to-seasonal-traffic-with-mike-lively/" target="_blank" rel="noopener">
         <div class="pgc-brand">Slickdeals</div>
         <div class="pgc-person">Mike Lively</div>
         <div class="pgc-title">Seasonal Traffic Strategy</div>
-      </div>
-      <div class="podcast-guest-card">
-        <div class="pgc-brand">HD Supply</div>
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="logistics advisors" href="https://www.thefrictionlessexperience.com/everything-you-launch-should-die-in-3-years-with-product-proteges-jason-abdo/" target="_blank" rel="noopener">
+        <div class="pgc-brand">HD Supply / Product Protégé</div>
         <div class="pgc-person">Jason Abdo</div>
-        <div class="pgc-title">Product Management</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-title">Product Management · 2 Episodes</div>
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="retail" href="https://www.thefrictionlessexperience.com/how-true-classic-turned-t-shirts-into-a-40-000-member-community-with-breanna-moreno/" target="_blank" rel="noopener">
         <div class="pgc-brand">True Classic</div>
         <div class="pgc-person">Breanna Moreno</div>
         <div class="pgc-title">Community & Brand</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="tech" href="https://www.thefrictionlessexperience.com/your-mvp-is-probably-broken-ship-this-instead-with-nakul-goyal-cmo-at-carfax/" target="_blank" rel="noopener">
         <div class="pgc-brand">CARFAX</div>
         <div class="pgc-person">Nakul Goyal</div>
-        <div class="pgc-title">Product — MVP to MLP</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-title">CMO · MVP to MLP</div>
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="retail logistics" href="https://www.thefrictionlessexperience.com/connecting-operational-dots-for-seamless-customer-journeys-with-mehdi-rizvi-ex-ralph-lauren-tiffany-and-funko/" target="_blank" rel="noopener">
         <div class="pgc-brand">Ralph Lauren / Tiffany / Funko</div>
         <div class="pgc-person">Mehdi Rizvi</div>
         <div class="pgc-title">Operational CX</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="finance" href="https://www.thefrictionlessexperience.com/quantifying-the-cost-of-friction-in-user-experience-to-drive-strategic-priorities-with-amir-rozenberg/" target="_blank" rel="noopener">
         <div class="pgc-brand">Capital One</div>
         <div class="pgc-person">Amir Rozenberg</div>
         <div class="pgc-title">Cost of Friction in UX</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="retail" href="https://www.thefrictionlessexperience.com/a-72-hour-retail-transformation-with-robert-neer-and-brent-van-wieringen-ex-best-buy-amazon-walgreens/" target="_blank" rel="noopener">
         <div class="pgc-brand">Best Buy / Amazon / Walgreens</div>
         <div class="pgc-person">Robert Neer & Brent Van Wieringen</div>
         <div class="pgc-title">Retail Transformation</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="advisors" href="https://www.thefrictionlessexperience.com/why-conversion-first-thinking-is-hurting-your-brands-future-with-the-goods-jon-macdonald/" target="_blank" rel="noopener">
         <div class="pgc-brand">The Good</div>
         <div class="pgc-person">Jon MacDonald</div>
         <div class="pgc-title">Conversion Strategy</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="tech" href="https://www.thefrictionlessexperience.com/why-your-kpis-are-lying-to-you-with-fullstorys-lane-greer/" target="_blank" rel="noopener">
         <div class="pgc-brand">FullStory</div>
         <div class="pgc-person">Lane Greer</div>
         <div class="pgc-title">KPIs & AI Strategy</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="food" href="https://www.thefrictionlessexperience.com/the-starbucks-playbook-every-brand-copied-with-rob-tedesco-ex-subway/" target="_blank" rel="noopener">
         <div class="pgc-brand">ex-Subway</div>
         <div class="pgc-person">Rob Tedesco</div>
         <div class="pgc-title">Loyalty & Rewards Strategy</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="logistics" href="https://www.thefrictionlessexperience.com/the-4-billion-reason-to-stop-buying-ai-chatbots-with-sriram-krishnasamy-ex-fedex/" target="_blank" rel="noopener">
         <div class="pgc-brand">ex-FedEx</div>
         <div class="pgc-person">Sriram Krishnasamy</div>
         <div class="pgc-title">AI Adoption Strategy</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="tech" href="https://www.thefrictionlessexperience.com/dont-ask-customers-what-they-want-ask-this-instead-with-dean-curtis-ex-apple-palm/" target="_blank" rel="noopener">
         <div class="pgc-brand">ex-Apple, Palm</div>
         <div class="pgc-person">Dean Curtis</div>
         <div class="pgc-title">Product & Mobile Innovation</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="advisors" href="https://www.thefrictionlessexperience.com/12-visitors-vs-12-million-what-most-startups-get-wrong-with-justin-abrams-mike-rispoli/" target="_blank" rel="noopener">
         <div class="pgc-brand">Startup Growth</div>
         <div class="pgc-person">Justin Abrams & Mike Rispoli</div>
         <div class="pgc-title">MVP & Testing Strategy</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="retail" href="https://www.thefrictionlessexperience.com/removing-organizational-friction-with-tanya-thorson-ex-lands-end-new-balance-jockey-international/" target="_blank" rel="noopener">
         <div class="pgc-brand">ex-Lands' End, New Balance, Jockey Int'l</div>
         <div class="pgc-person">Tanya Thorson</div>
         <div class="pgc-title">Organizational Friction</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="retail" href="https://www.thefrictionlessexperience.com/delivering-a-frictionless-experience-with-tractor-supplys-matthew-rubin/" target="_blank" rel="noopener">
         <div class="pgc-brand">Tractor Supply</div>
         <div class="pgc-person">Matthew Rubin</div>
         <div class="pgc-title">Omnichannel Retail</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="retail tech" href="https://www.thefrictionlessexperience.com/why-innovation-labs-fail-and-how-to-fix-them-with-leslie-grandy-ex-amazon-t-mobile-best-buy/" target="_blank" rel="noopener">
         <div class="pgc-brand">ex-Amazon, T-Mobile, Best Buy</div>
         <div class="pgc-person">Leslie Grandy</div>
         <div class="pgc-title">Innovation Labs & Product</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="advisors" href="https://www.thefrictionlessexperience.com/click-tap-fail-a-friction-free-framework-for-better-cx/" target="_blank" rel="noopener">
         <div class="pgc-brand">CX Strategy</div>
         <div class="pgc-person">Michael Hinshaw</div>
         <div class="pgc-title">Friction-Free Frameworks</div>
-      </div>
-      <div class="podcast-guest-card">
+        <div class="pgc-listen">Listen →</div>
+      </a>
+      <a class="podcast-guest-card" data-industry="advisors" href="https://www.thefrictionlessexperience.com/driving-ecommerce-demand-to-crush-your-marketing-kpis-with-mark-friedman/" target="_blank" rel="noopener">
         <div class="pgc-brand">eCommerce Marketing</div>
         <div class="pgc-person">Mark Friedman</div>
         <div class="pgc-title">Demand Generation</div>
-      </div>
+        <div class="pgc-listen">Listen →</div>
+      </a>
     </div>
   </div>
   <div class="page-num">9 <span>Nick Paladino — Portfolio</span></div>
@@ -1844,9 +2049,18 @@
       <span class="section-pipe"></span>
       <div class="section-title">Where I Set<br>the Framework</div>
     </div>
-    <p style="font-size: 14px; color: var(--gray-500); margin-bottom: 32px; max-width: 640px; line-height: 1.7;" class="fade-in fade-in-delay-1">Most episodes feature a guest from a major brand — those are their stories. These are the episodes where it's just Chuck and me, building and arguing out our own frameworks in real time. If you want a sense of how I actually think, start here.</p>
+    <p style="font-size: 14px; color: var(--gray-500); margin-bottom: 32px; max-width: 640px; line-height: 1.7;" class="fade-in fade-in-delay-1">Most episodes feature a guest from a major brand — those are their stories. These are the host-led episodes, where I build and argue out my own frameworks in real time. If you want a sense of how I actually think, start here.</p>
 
     <div class="sector-cards-grid framework-cards-grid fade-in fade-in-delay-2">
+      <div style="border: 1px solid var(--gray-200); padding: 28px 24px; transition: all 0.25s;" onmouseover="this.style.borderColor='var(--black)';this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='var(--gray-200)';this.style.transform='none'">
+        <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; color: var(--gray-400); margin-bottom: 14px;">October 2026</div>
+        <div style="font-size: 18px; font-weight: 900; letter-spacing: -0.3px; margin-bottom: 12px;">AI in Fixing Friction: The Gap Between Finding and Fixing</div>
+        <ul style="font-size: 12px; color: var(--gray-500); line-height: 1.7; padding-left: 18px; margin: 0;">
+          <li>Built on my own blog post: AI's real job is ranking which of thousands of friction points to fix first — people still make the fix.</li>
+          <li>Argued that some friction is protective (legal and compliance steps), and an AI acting alone could strip it out and create bigger problems.</li>
+          <li>Made the case for designing review into AI workflows from day one, since AI will be wrong about as often as people are.</li>
+        </ul>
+      </div>
       <div style="border: 1px solid var(--gray-200); padding: 28px 24px; transition: all 0.25s;" onmouseover="this.style.borderColor='var(--black)';this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='var(--gray-200)';this.style.transform='none'">
         <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; color: var(--gray-400); margin-bottom: 14px;">November 2025</div>
         <div style="font-size: 18px; font-weight: 900; letter-spacing: -0.3px; margin-bottom: 12px;">The MVP Myth That's Breaking Product Teams</div>
@@ -1874,20 +2088,15 @@
           <li>Became one of the show's most-referenced episodes and was later written up on Blue Triangle's own blog.</li>
         </ul>
       </div>
-      <div style="border: 1px solid var(--gray-200); padding: 28px 24px; transition: all 0.25s;" onmouseover="this.style.borderColor='var(--black)';this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='var(--gray-200)';this.style.transform='none'">
-        <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; color: var(--gray-400); margin-bottom: 14px;">October 2025</div>
-        <div style="font-size: 18px; font-weight: 900; letter-spacing: -0.3px; margin-bottom: 12px;">Podcast Secrets Revealed: Behind the Scenes</div>
-        <ul style="font-size: 12px; color: var(--gray-500); line-height: 1.7; padding-left: 18px; margin: 0;">
-          <li>Explained why over-preparing guests backfires — scripted answers lose the value that makes an interview worth listening to.</li>
-          <li>Broke down the production discipline behind sustaining a two-year-old show alongside a full-time job.</li>
-          <li>Turned the show's own operating model into content — treating a podcast like a product, not just a hobby.</li>
-        </ul>
-      </div>
     </div>
 
     <div class="fade-in fade-in-delay-3" style="margin-top: 40px; max-width: 700px;">
-      <p style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--gray-400); margin-bottom: 16px;">All Host-Only Episodes</p>
+      <p style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--gray-400); margin-bottom: 16px;">All Host-Led Episodes</p>
       <div style="display: flex; flex-direction: column;">
+        <a href="https://www.thefrictionlessexperience.com/ai-in-fixing-friction-the-gap-between-finding-and-fixing/" target="_blank" style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--gray-200); text-decoration: none; color: inherit;">
+          <span style="font-size: 14px; font-weight: 600;">AI in Fixing Friction: The Gap Between Finding and Fixing</span>
+          <span style="font-size: 12px; color: var(--gray-400); white-space: nowrap;">Oct 2026</span>
+        </a>
         <a href="https://www.thefrictionlessexperience.com/why-peak-shopping-still-happens-on-black-friday-even-with-month-long-deals/" target="_blank" style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--gray-200); text-decoration: none; color: inherit;">
           <span style="font-size: 14px; font-weight: 600;">Why Peak Shopping Still Happens on Black Friday, Even With Month-Long Deals</span>
           <span style="font-size: 12px; color: var(--gray-400); white-space: nowrap;">Dec 2025</span>
@@ -1895,10 +2104,6 @@
         <a href="https://www.thefrictionlessexperience.com/the-mvp-myth-thats-breaking-product-teams-with-chuck-moxley-and-nick-paladino/" target="_blank" style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--gray-200); text-decoration: none; color: inherit;">
           <span style="font-size: 14px; font-weight: 600;">The MVP Myth That's Breaking Product Teams</span>
           <span style="font-size: 12px; color: var(--gray-400); white-space: nowrap;">Nov 2025</span>
-        </a>
-        <a href="https://www.thefrictionlessexperience.com/podcast-secrets-revealed-what-really-happens-behind-the-scenes-of-the-frictionless-experience/" target="_blank" style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--gray-200); text-decoration: none; color: inherit;">
-          <span style="font-size: 14px; font-weight: 600;">Podcast Secrets Revealed: What REALLY Happens Behind the Scenes</span>
-          <span style="font-size: 12px; color: var(--gray-400); white-space: nowrap;">Oct 2025</span>
         </a>
         <a href="https://www.thefrictionlessexperience.com/6-biggest-lessons-from-50-episodes-of-the-frictionless-experience/" target="_blank" style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--gray-200); text-decoration: none; color: inherit;">
           <span style="font-size: 14px; font-weight: 600;">6 Biggest Lessons from 50 Episodes of The Frictionless Experience</span>
@@ -2025,6 +2230,32 @@ if (window.innerWidth <= 768) {
     timelineObserver.observe(timelineSlide);
   }
 }
+
+
+// Vertical selector for podcast guests
+(function () {
+  const btns = document.querySelectorAll('.vf-btn');
+  const cards = document.querySelectorAll('a.podcast-guest-card');
+  const count = document.getElementById('vfCount');
+  btns.forEach(b => {
+    const f = b.dataset.filter;
+    const n = f === 'all' ? cards.length
+      : [...cards].filter(c => c.dataset.industry.split(' ').includes(f)).length;
+    b.insertAdjacentHTML('beforeend', '<span class="vf-n">' + n + '</span>');
+    b.addEventListener('click', () => {
+      btns.forEach(x => x.classList.toggle('active', x === b));
+      let shown = 0;
+      cards.forEach(c => {
+        const match = f === 'all' || c.dataset.industry.split(' ').includes(f);
+        c.classList.toggle('hidden', !match);
+        if (match) { shown++; c.style.animation = 'none'; c.offsetHeight; c.style.animation = ''; }
+      });
+      count.textContent = 'Showing ' + shown + ' episode' + (shown === 1 ? '' : 's') +
+        (f === 'all' ? '' : ' in ' + b.firstChild.textContent);
+    });
+  });
+  count.textContent = 'Showing ' + cards.length + ' episodes';
+})();
 
 // Smooth anchor links for agenda
 document.querySelectorAll('.agenda-item').forEach(item => {
